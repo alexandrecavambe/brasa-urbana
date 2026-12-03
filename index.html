@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brasa Urbana — Tradicional, Fast Food e Doces</title>
+    <meta
+      name="description"
+      content="Restaurante com comida tradicional, fast food e doces. Veja o menu e reserve a sua mesa."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#inicio" aria-label="Brasa Urbana, início"
+        >Brasa<span>.</span>Urbana</a
+      >
+      <button
+        class="nav__toggle"
+        aria-expanded="false"
+        aria-controls="nav-links"
+        aria-label="Abrir menu de navegação"
+      >
+        <i></i><i></i>
+      </button>
+      <nav class="nav__links" id="nav-links" aria-label="Principal">
+        <a href="#inicio">Início</a>
+        <a href="#menu">Menu</a>
+        <a href="#contactos">Contactos</a>
+        <a class="btn btn--sm" href="#reservas">Reservar mesa</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="inicio">
+        <div class="hero__text">
+          <p class="eyebrow" id="hero-cat">Fast food</p>
+          <h1>Sabor que <em>salta</em> do prato.</h1>
+          <p class="lead">
+            Comida tradicional, fast food e doces feitos na hora. Escolha o seu
+            lado da mesa.
+          </p>
+          <div class="cta">
+            <a class="btn" href="#menu">Ver o menu</a>
+            <a class="btn btn--ghost" href="#reservas">Reservar mesa</a>
+          </div>
+          <div
+            class="tabs"
+            role="tablist"
+            aria-label="Categorias do restaurante"
+          >
+            <button class="tab" role="tab" aria-selected="true">
+              Fast food
+            </button>
+            <button class="tab" role="tab" aria-selected="false">
+              Tradicional
+            </button>
+            <button class="tab" role="tab" aria-selected="false">Doces</button>
+          </div>
+        </div>
+
+        <div class="hero__stage" aria-live="polite">
+          <span class="ember" style="--d: 46; --x: 8%; --y: 20%"></span>
+          <span class="ember" style="--d: -30; --x: 88%; --y: 14%"></span>
+          <span class="ember" style="--d: 70; --x: 92%; --y: 72%"></span>
+          <span class="ember" style="--d: -52; --x: 4%; --y: 78%"></span>
+
+          <figure
+            class="slide is-active"
+            data-cat="Fast food"
+            data-name="Hambúrguer, batatas e milkshake"
+          >
+            <div class="tilt">
+              <div class="tilt__glow"></div>
+              <img
+                class="tilt__img"
+                src="assets/hero-fastfood.png"
+                width="1536"
+                height="1024"
+                alt="Hambúrguer com queijo, batatas fritas e milkshake de chocolate sobre um prato preto"
+              />
+              <div class="tilt__shine"></div>
+            </div>
+            <div class="tilt__shadow"></div>
+          </figure>
+
+          <figure
+            class="slide"
+            data-cat="Tradicional"
+            data-name="Grelhado da casa"
+          >
+            <div class="tilt">
+              <div class="tilt__glow"></div>
+              <img
+                class="tilt__img"
+                src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80"
+                width="1200"
+                height="800"
+                alt="Prato de carne grelhada com acompanhamentos"
+              />
+              <div class="tilt__shine"></div>
+            </div>
+            <div class="tilt__shadow"></div>
+          </figure>
+
+          <figure class="slide" data-cat="Doces" data-name="Bolo de chocolate">
+            <div class="tilt">
+              <div class="tilt__glow"></div>
+              <img
+                class="tilt__img"
+                src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=80"
+                width="1200"
+                height="800"
+                alt="Fatia de bolo de chocolate"
+              />
+              <div class="tilt__shine"></div>
+            </div>
+            <div class="tilt__shadow"></div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- MENU: cardápio fixo à esquerda, pratos à direita -->
+      <section class="menu" id="menu" aria-labelledby="menu-title">
+        <div class="menu__head">
+          <p class="eyebrow">O menu</p>
+          <h2 id="menu-title">Role e descubra, <em>prato a prato</em>.</h2>
+        </div>
+
+        <div class="menu__grid">
+          <aside class="board" aria-label="Cardápio">
+            <p class="board__cat" id="board-cat">Fast food</p>
+            <h3 class="board__name" id="board-name" aria-live="polite">
+              Brasa Burger
+            </h3>
+            <p class="board__price" id="board-price">3.500 Kz</p>
+            <a
+              class="btn btn--sm board__order"
+              id="board-order"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              >Pedir este prato</a
+            >
+            <div class="board__bar"><i id="board-bar"></i></div>
+            <p class="board__count">
+              <span id="board-num">01</span> / <span id="board-total">08</span>
+            </p>
+            <ol class="board__list" id="board-list"></ol>
+          </aside>
+
+          <div class="dishes">
+            <!-- Para trocar as imagens: mude só o src. O tamanho é fixo no CSS (--img-ratio). -->
+            <article
+              class="dish"
+              data-cat="Fast food"
+              data-name="Brasa Burger"
+              data-price="3.500 Kz"
+            >
+              <div class="dish__media">
+                <img
+                  src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=80"
+                  alt="Hambúrguer com queijo e alface"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Brasa Burger</h3>
+              <p>
+                Carne grelhada na brasa, queijo cheddar derretido, alface fresca
+                e molho da casa no pão de sésamo.
+              </p>
+              <div class="dish__foot">
+                <span class="dish__price">3.500 Kz</span
+                ><a
+                  class="btn btn--sm"
+                  href="#"
+                  data-order
+                  target="_blank"
+                  rel="noopener"
+                  >Pedir este prato</a
+                >
+              </div>
+            </article>
+            <article
+              class="dish"
+              data-cat="Fast food"
+              data-name="Cheese Smash"
+              data-price="3.000 Kz"
+            >
+              <div class="dish__media">
+                <img
+                  src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=1000&q=80"
+                  alt="Hambúrguer duplo com queijo"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Cheese Smash</h3>
+              <p>
+                Duas carnes prensadas na chapa, duplo queijo e cebola
+                caramelizada. Simples e viciante.
+              </p>
+              <div class="dish__foot">
+                <span class="dish__price">3.000 Kz</span
+                ><a
+                  class="btn btn--sm"
+                  href="#"
+                  data-order
+                  target="_blank"
+                  rel="noopener"
+                  >Pedir este prato</a
+                >
+              </div>
+            </article>
+            <article
+              class="dish"
+              data-cat="Fast food"
+              data-name="Pizza do Forno"
+              data-price="4.200 Kz"
+            >
+              <div class="dish__media">
+                <img
+                  src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=80"
+                  alt="Pizza com molho de tomate e queijo"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Pizza do Forno</h3>
+              <p>
+                Massa fina e estaladiça, molho de tomate caseiro, mozzarella e
+                ervas frescas.
+              </p>
+              <div class="dish__foot">
+                <span class="dish__price">4.200 Kz</span
+                ><a
+                  class="btn btn--sm"
+                  href="#"
+                  data-order
+                  target="_blank"
+                  rel="noopener"
+                  >Pedir este prato</a
+                >
+              </div>
+            </article>
+            <article
+              class="dish"
+              data-cat="Tradicional"
+              data-name="Grelhado da Casa"
+              data-price="6.500 Kz"
+            >
+              <div class="dish__media">
+                <img
+                  src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80"
+                  alt="Carne grelhada com acompanhamentos"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Grelhado da Casa</h3>
+              <p>
+                Carne grelhada ao ponto, com acompanhamentos do dia e molho de
+                ervas.
+              </p>
+              <div class="dish__foot">
+                <span class="dish__price">6.500 Kz</span
+                ><a
+                  class="btn btn--sm"
+                  href="#"
+                  data-order
+                  target="_blank"
+                  rel="noopener"
+                  >Pedir este prato</a
+                >
+              </div>
+            </article>
+            <article
+              class="dish"
+              data-cat="Tradicional"
+              data-name="Espetada Mista"
+              data-price="5.800 Kz"
+            >
+              <div class="dish__media">
+                <img
+                  src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=80"
+                  alt="Espetadas grelhadas com legumes"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Espetada Mista</h3>
+              <p>
+                Carne e legumes marinados e grelhados na brasa, servidos com
+                arroz e batata.
+              </p>
+              <div class="dish__foot">
+                <span class="dish__price">5.800 Kz</span
+                ><a
+                  class="btn btn--sm"
+                  href="#"
+                  data-order
+                  target="_blank"
+                  rel="noopener"
+                  >Pedir este prato</a
+                >
+              </div>
+            </article>
+            <article
+              class="dish"
+              data-cat="Tradicional"
+              data-name="Prato do Dia"
+              data-price="4.800 Kz"
+            >
+              <div class="dish__media">
+                <img
+                  src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80"
+                  alt="Mesa com vários pratos de comida"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Prato do Dia</h3>
+              <p>
+                Refeição completa com prato principal, acompanhamento e salada.
+                O cozinheiro escolhe todas as manhãs.
+              </p>
+              <div class="dish__foot">
+                <span class="dish__price">4.800 Kz</span
+                ><a
+                  class="btn btn--sm"
+                  href="#"
+                  data-order
+                  target="_blank"
+                  rel="noopener"
+                  >Pedir este prato</a
+                >
+              </div>
+            </article>
+            <article
+              class="dish"
+              data-cat="Doces"
+              data-name="Bolo de Chocolate"
+              data-price="2.200 Kz"
+            >
+              <div class="dish__media">
+                <img
+                  src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80"
+                  alt="Fatia de bolo de chocolate"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Bolo de Chocolate</h3>
+              <p>
+                Camadas húmidas de chocolate negro com cobertura cremosa. Melhor
+                com café.
+              </p>
+              <div class="dish__foot">
+                <span class="dish__price">2.200 Kz</span
+                ><a
+                  class="btn btn--sm"
+                  href="#"
+                  data-order
+                  target="_blank"
+                  rel="noopener"
+                  >Pedir este prato</a
+                >
+              </div>
+            </article>
+            <article
+              class="dish"
+              data-cat="Doces"
+              data-name="Taça de Gelado"
+              data-price="2.500 Kz"
+            >
+              <div class="dish__media">
+                <img
+                  src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=80"
+                  alt="Taça de gelado com calda"
+                  loading="lazy"
+                />
+              </div>
+              <h3>Taça de Gelado</h3>
+              <p>Três bolas à escolha, calda quente e crocante por cima.</p>
+              <div class="dish__foot">
+                <span class="dish__price">2.500 Kz</span
+                ><a
+                  class="btn btn--sm"
+                  href="#"
+                  data-order
+                  target="_blank"
+                  rel="noopener"
+                  >Pedir este prato</a
+                >
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESERVAS -->
+      <section class="book" id="reservas">
+        <h2>Pronto para provar?</h2>
+        <p>
+          Reserve a sua mesa e escolha o seu lado da mesa: tradicional, fast
+          food ou doces.
+        </p>
+        <a class="btn" href="#" data-reserve target="_blank" rel="noopener"
+          >Reservar por WhatsApp</a
+        >
+      </section>
+
+      <!-- MAPA -->
+      <section class="visit" id="contactos" aria-labelledby="visit-title">
+        <div class="visit__head">
+          <p class="eyebrow">Onde estamos</p>
+          <h2 id="visit-title">Venha ao <em>nosso lado</em>.</h2>
+        </div>
+        <div class="map">
+          <iframe
+            title="Mapa com a localização do restaurante"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=15.7192%2C-12.7861%2C15.7592%2C-12.7661&amp;layer=mapnik"
+          ></iframe>
+          <span class="map__pin" aria-hidden="true"><i></i></span>
+          <div class="map__card">
+            <h3>Brasa Urbana</h3>
+            <p>Cidade Baixa<br />Huambo, Angola</p>
+            <p class="map__open">Aberto hoje até às 23:00</p>
+            <a
+              class="btn btn--sm"
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=-12.7761,15.7392"
+              target="_blank"
+              rel="noopener"
+              >Como chegar</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="foot__grid">
+        <div>
+          <a class="logo" href="#inicio">Brasa<span>.</span>Urbana</a>
+          <p class="foot__about">
+            Comida tradicional, fast food e doces feitos na hora, no coração do
+            Huambo.
+          </p>
+        </div>
+        <div>
+          <h3>Contactos</h3>
+          <ul>
+            <li>Cidade Baixa, Huambo, Angola</li>
+            <li>
+              <a href="#" data-reserve target="_blank" rel="noopener"
+                >WhatsApp: <span data-phone></span
+              ></a>
+            </li>
+            <li><a href="mailto:ola@brasaurbana.ao">ola@brasaurbana.ao</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Horário</h3>
+          <ul>
+            <li>Segunda a quinta: 11:00 – 22:00</li>
+            <li>Sexta e sábado: 11:00 – 23:30</li>
+            <li>Domingo: 12:00 – 21:00</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Redes sociais</h3>
+          <ul>
+            <li>
+              <a href="https://instagram.com/" target="_blank" rel="noopener"
+                >Instagram</a
+              >
+            </li>
+            <li>
+              <a href="https://facebook.com/" target="_blank" rel="noopener"
+                >Facebook</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p class="foot__copy">© 2026 Brasa Urbana · Site demonstrativo</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
